@@ -18,6 +18,7 @@ spec → plan → (architect) → build units with ledger + verify → fanout / 
 - **tstack-verify**: prove each unit works by running real checks; record evidence in the ledger.
 - **tstack-review**: adversarial multi-lens review plus a blast-radius check before landing (`reviews/`).
 - **tstack-ship**: gated landing (sync, test, changelog, PR) that stops for approval before anything others can see.
+- **tstack-motion-audit**: audit and improve a site's motion with an inventory, measured before/after perf and screenshots, and an approval stop (`MOTION-AUDIT.md`).
 - **tstack-retro**: turn lessons from a run into edits to skills, templates, or project checks (`RETRO.md`).
 
 ## Design rules
@@ -32,6 +33,8 @@ spec → plan → (architect) → build units with ledger + verify → fanout / 
 `templates/PLAN.md`, `templates/LEDGER.md`, `templates/HANDOFF.md`.
 
 ## Credits
+`tstack-motion-audit` is reworked from Tanishq's own `motion-audit` workflow and uses the official GSAP skills.
+
 tstack borrows ideas from two skill collections, read from source:
 - [garrytan/gstack](https://github.com/garrytan/gstack): `spec` (phased spec with code reading and review gate), `autoplan` / `plan-eng-review` (review lenses), `eval-plan` (stop rules set in advance), `context-save` / `context-restore`, `review`, `cso`, `qa`, `investigate`, `ship`, `land-and-deploy`, `canary`, `guard` / `careful`, `retro`, `learn`, `pair-agent`.
 - [backnotprop/pstack](https://github.com/backnotprop/pstack) (mirror of Cursor's `cursor/plugins/pstack`): `figure-it-out`, `architect`, `show-me-your-work`, `swarm`, `arena`, `interrogate`, `blast-radius`, `recall`, `ketchup`, `reflect`, `tdd`, `create-verification-skill`, and principles such as `sequence-verifiable-units`, `guard-the-context-window`, `prove-it-works`, `never-block-on-the-human`, `encode-lessons-in-structure`.
