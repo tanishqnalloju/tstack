@@ -14,7 +14,7 @@ Borrowed from Tanishq's original `motion-audit` workflow (precedence rules, moti
 1. Accessibility and reduced motion beat everything.
 2. Measured performance (CLS, long tasks, dropped frames) beats taste.
 3. Restraint sets the budget. One orchestrated moment beats ten scattered effects.
-4. Use GSAP or ScrollTrigger only where CSS or IntersectionObserver can't do the job, such as scrub, pin, sequencing, or Flip. Each use needs a stated reason.
+4. Use GSAP or ScrollTrigger only where CSS, the Web Animations API, or IntersectionObserver can't do the job, such as scrub, pin, sequencing, or Flip. Each use needs a stated reason.
 5. The duration and easing tokens in section 2 are the default, and GSAP eases map to them.
 
 ## 1. Inventory and critical review (read-only)
@@ -22,7 +22,7 @@ Borrowed from Tanishq's original `motion-audit` workflow (precedence rules, moti
 - Write the inventory into MOTION-AUDIT.md.
   `| # | Page | Element | Trigger | Properties | Duration/ease | Tool | Purpose | Reduced-motion behaviour | Verdict |`
   The verdict is `keep`, `fix`, or `cut`.
-- **Purpose test.** If an animation communicates nothing, such as a state change, hierarchy, feedback, or continuity, mark it `cut`.
+- **Purpose test.** If an animation communicates nothing, such as a state change, hierarchy, feedback, or continuity, mark it `cut`. Mark it `cut` too if it blocks a task or delays input.
 - **Slop test.** Flag each of these. Hover lifts scattered on every card. A fade-in on everything as you scroll. Bounce or elastic easing on UI. Glows on dark backgrounds. The same template rhythm on every section. Infinite decorative loops.
 - Make no edits in this phase.
 
@@ -37,7 +37,7 @@ Borrowed from Tanishq's original `motion-audit` workflow (precedence rules, moti
 
 ## 3. Measure baseline (via tstack-verify)
 Use an installed Chrome or Chromium binary in headless mode with DevTools tracing. `npx playwright` is optional if you want scripted runs, and it downloads on first use. Put the script in `scripts/verify-motion` so the after-run is identical.
-For each key page, on desktop and on 4x-throttled mobile CPU, collect these.
+For each key page, on desktop (1440x900) and on mobile (390x844, 4x-throttled CPU), collect these. Use the capture setting in [ui-gates.md](https://github.com/tanishqnalloju/tstack/blob/main/skills/tstack-verify/references/ui-gates.md), and label every number as a lab measurement.
 - CLS, LCP, long tasks over 50ms (count and total ms), and dropped frames during load and during a scripted scroll.
 - Screenshots of the initial load and mid-scroll, and the same screenshots with `prefers-reduced-motion: reduce` emulated.
 - Save the results to `motion-audit/before/`, and fill the metrics table in section 6. State anything you could not measure.

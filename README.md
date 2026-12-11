@@ -8,7 +8,7 @@ Each skill is a folder, `skills/<name>/`, that holds one `SKILL.md`. Each skill 
 
 Large agent tasks drift. The context fills up and gets compacted or reset, parallel workers return half-checked work, and "done" often means "looks done". tstack keeps the task steerable in two ways.
 
-- **Short skills.** Every `SKILL.md` is under 80 lines, so loading one uses little context. Each has a trigger description, hard rules, and a defined output.
+- **Short skills.** Every `SKILL.md` stays under 150 lines, and the longest is under 80, so loading one uses little context. Each has a trigger description, hard rules, and a defined output.
 - **State in files, not chat.** The agent writes specs, plans, progress, decisions, checkpoints, handoffs, and reviews to files in the project. A fresh session, or a different agent, can read those files and continue without the chat history. A unit counts as done only when it has recorded evidence.
 
 In the main workflow, tstack stops and waits for you at two points. The first is when you approve the spec. The second is before anything that others can see, such as a push, PR, merge, deploy, or sent message. Reversible work does not wait for you. [`tstack-motion-audit`](skills/tstack-motion-audit/SKILL.md) adds its own approval stop before it changes a site.
@@ -83,14 +83,14 @@ tstack-spec  ──[ you approve the spec ]──▶  tstack-plan  ──▶  (t
 |-------|---------|------------|
 | [`tstack-spec`](skills/tstack-spec/SKILL.md) | Turn a vague request into an approved spec with goals, non-goals, and acceptance checks, after reading the code. Approval gate. | `SPEC.md` |
 | [`tstack-plan`](skills/tstack-plan/SKILL.md) | Break the spec into ordered, verifiable units with dependencies and stop rules. | [`PLAN.md`](templates/PLAN.md), and it seeds `LEDGER.md` |
-| [`tstack-architect`](skills/tstack-architect/SKILL.md) | Sketch interfaces, types, and modules before implementation, and flag decisions that are expensive to reverse. | `ARCHITECTURE.md` (or `.tstack/ARCH.md`), stub files |
+| [`tstack-architect`](skills/tstack-architect/SKILL.md) | Sketch interfaces, types, and modules before implementation, and flag decisions that are expensive to reverse, such as choosing a design system. | `ARCHITECTURE.md` (or `.tstack/ARCH.md`), stub files |
 | [`tstack-ledger`](skills/tstack-ledger/SKILL.md) | Keep a running progress and decision log, updated after every unit. | [`LEDGER.md`](templates/LEDGER.md) |
 | [`tstack-checkpoint`](skills/tstack-checkpoint/SKILL.md) | Save and resume working state so a fresh agent can continue with no chat history. | `CHECKPOINT.md` |
 | [`tstack-fanout`](skills/tstack-fanout/SKILL.md) | Send independent units to parallel subagents, either different units (swarm) or competing attempts (arena), and collect results with evidence. | One brief per worker, `LEDGER.md` |
 | [`tstack-handoff`](skills/tstack-handoff/SKILL.md) | Write a standard brief for passing work between agents or people, and check what comes back. | [`handoffs/<date>-<slug>.md`](templates/HANDOFF.md) |
-| [`tstack-verify`](skills/tstack-verify/SKILL.md) | Prove each unit works by running real checks, and record the evidence in the ledger. | `LEDGER.md`, optional `scripts/verify-<area>` |
+| [`tstack-verify`](skills/tstack-verify/SKILL.md) | Prove each unit works by running real checks, and record the evidence in the ledger. UI units also get the capture, keyboard, accessibility, and per-area checks in [`references/ui-gates.md`](skills/tstack-verify/references/ui-gates.md). | `LEDGER.md`, optional `scripts/verify-<area>` |
 | [`principle-verify-the-ask-not-the-tests`](skills/principle-verify-the-ask-not-the-tests/SKILL.md) | Clarify ambiguous requirements before writing tests, check each confirmed requirement on the live artifact, and turn only confirmed requirements into regression tests. | None |
-| [`tstack-review`](skills/tstack-review/SKILL.md) | Review the change adversarially through several lenses, and check its blast radius before it lands. | `reviews/<date>-<slug>.md` |
+| [`tstack-review`](skills/tstack-review/SKILL.md) | Review the change adversarially through several lenses, including accessibility and UX for UI diffs, and check its blast radius before it lands. | `reviews/<date>-<slug>.md` |
 | [`tstack-ship`](skills/tstack-ship/SKILL.md) | Land the change in steps. Sync, test, update the changelog, and open a PR. Approval gate before anything others can see. | `CHANGELOG`, `LEDGER.md` |
 | [`tstack-retro`](skills/tstack-retro/SKILL.md) | Turn lessons from a finished run into edits to skills, templates, or project checks. | `RETRO.md` |
 | [`tstack-motion-audit`](skills/tstack-motion-audit/SKILL.md) | Audit and improve a site's motion with an inventory, measured before-and-after performance, screenshots, and ranked fixes. Stops for approval. | `MOTION-AUDIT.md`, `motion-audit/` |
@@ -102,6 +102,8 @@ State files live in the project you work on, not in this repo. The templates giv
 - [`templates/PLAN.md`](templates/PLAN.md) holds the unit table (files, dependencies, parallel-ok, verify criteria), the map from acceptance checks to units, the stop rules, the review lenses, the parking lot, and the revision history.
 - [`templates/LEDGER.md`](templates/LEDGER.md) holds a units table and an append-only log. A unit's status is one of `todo`, `doing`, `blocked`, `verify`, `done`, or `dropped`. A log row's type is one of `decision`, `progress`, `blocker`, `replan`, or `finding`.
 - [`templates/HANDOFF.md`](templates/HANDOFF.md) holds the goal, links to context, the files the receiver may and may not change, the done criteria, the return format, and the limits.
+
+A skill can keep longer reference material in `skills/<name>/references/`. The installer copies it with the skill. `tstack-verify` has [`references/ui-gates.md`](skills/tstack-verify/references/ui-gates.md).
 
 The skills also write `SPEC.md`, `ARCHITECTURE.md`, `CHECKPOINT.md`, `reviews/`, `RETRO.md`, and `MOTION-AUDIT.md`.
 

@@ -15,7 +15,7 @@ Write `SPEC.md` at the repo root (or `.tstack/SPEC.md`). Write one spec per task
 2. **Attack the premise.** Ask whether this is the right problem. Name one cheaper alternative and why it loses or wins.
 3. **Read the code.** Before you write the scope, open the files the change touches. List them with paths. Don't write a spec from imagination.
 4. **Scope.** List the goals as bullets, the non-goals as explicit bullets, and the constraints, such as performance, compatibility, security, and budget.
-5. **Acceptance checks.** Give each goal at least one check that a machine or a person can run, such as a command, a test name, or a URL with the expected result. "Works well" is not a check.
+5. **Acceptance checks.** Give each goal at least one check that a machine or a person can run, such as a command, a test name, or a URL with the expected result. "Works well" is not a check. For a UI goal, name the route, viewport, state, and input method (mouse, touch, or keyboard), and pick the matching gate from [ui-gates.md](https://github.com/tanishqnalloju/tstack/blob/main/skills/tstack-verify/references/ui-gates.md).
 6. **Risks and unknowns.** Ask what could make the plan wrong. Give each unknown a spike or a question.
 7. **Self-review.** Score the spec from 1 to 10 on four points, which are clear, scoped, checkable, and grounded in code. If the score is below 7, fix the spec before you show it to anyone. If a second model or reviewer is available, ask it to score the spec too.
 8. **Approval point.** Show the spec to the user, and wait for approval before planning starts. This is the first approval gate. The second is tstack-ship, before anything others can see. Record the approval, with who approved and when, at the bottom of SPEC.md.

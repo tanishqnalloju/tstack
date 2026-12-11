@@ -15,6 +15,14 @@ Borrowed from pstack `principle-prove-it-works`, `create-verification-skill`, `t
 5. **Try to break it.** Try one edge case, one bad input, and one regression check on neighboring behavior.
 6. **Record.** Set the LEDGER.md unit row to `done` with evidence, such as the command and its result, or the path to a log or screenshot. On failure, set the status to `doing` or `blocked` and add a log row.
 
+## UI surfaces
+If the unit changes what a user sees, also do this. The details are in [references/ui-gates.md](references/ui-gates.md).
+1. Capture screenshots under the fixed capture setting, at 1440x900 and 390x844. Cite their paths in the ledger.
+2. Exercise every state the unit adds, such as empty, loading, error, and success.
+3. Run the axe scan, the keyboard-only pass, and the 200% zoom check.
+4. Run the gate for the area, and record pass or fail.
+5. Compare screenshots only under an identical setting, with dynamic content masked.
+
 ## When it fails
 Debug the root cause. Reproduce the failure, narrow it down, form a hypothesis, test the hypothesis, fix the cause rather than the symptom, and re-run. Log each hypothesis you tried so the next agent doesn't repeat it.
 
@@ -22,3 +30,6 @@ Debug the root cause. Reproduce the failure, narrow it down, form a hypothesis, 
 - "It compiles" and "the code looks right" are not verification.
 - If a metric changed, explain why.
 - Never mark a unit `done` on someone's word alone, including your own earlier claim.
+- "Not measured" is not a pass. Write it in the ledger as not measured.
+- A pixel diff is a signal, not proof. A person looks at it, and "no change" needs a pair taken under the same setting.
+- A lab run is not field data. Never report a Lighthouse or Core Web Vitals score you did not run.
