@@ -8,7 +8,7 @@ description: "Write a standard brief for passing work between agents or people (
 Borrowed from: pstack `principle-minimize-reader-load` and `ketchup`, gstack `pair-agent` and `spec --execute` (fresh worker with a full brief).
 
 ## Output
-`handoffs/<date>-<slug>.md` from `templates/HANDOFF.md`.
+`handoffs/<date>-<slug>.md`, written from `templates/HANDOFF.md` in the tstack repo ([on GitHub](https://github.com/tanishqnalloju/tstack/blob/main/templates/HANDOFF.md)).
 
 ## Writing a handoff
 The receiver has no chat history. Include:

@@ -12,7 +12,7 @@ Units marked `parallel-ok` in PLAN.md with no shared files, or exploratory work 
 
 ## Modes
 - **swarm:** different units or angles, one worker each. Merge into one report.
-- **arena:** same task, N workers (2–4). Score against the spec's acceptance checks, pick a base, graft the strongest parts of the others.
+- **arena:** same task, N workers (2 to 4). Score against the spec's acceptance checks, pick a base, graft the strongest parts of the others.
 
 ## Steps
 1. Pick units. Confirm no two workers write the same file. If they must, serialize that part.

@@ -13,7 +13,7 @@ Borrowed from: pstack `principle-prove-it-works`, `create-verification-skill`, `
 3. **Test behavior, not implementation.** Check what a user or caller sees. Prefer one end-to-end check over many mocks.
 4. **Run it.** Capture the command and the key lines of output.
 5. **Try to break it.** One edge case, one bad input, one regression check on neighboring behavior.
-6. **Record.** LEDGER.md unit row → `done` with evidence (command + result, or file path to a log or screenshot). On failure → status `doing` or `blocked`, plus a log row.
+6. **Record.** Set the LEDGER.md unit row to `done` with evidence (command + result, or file path to a log or screenshot). On failure, set the status to `doing` or `blocked` and add a log row.
 
 ## When it fails
 Use root-cause debugging: reproduce, narrow, hypothesize, test the hypothesis, fix the cause (not the symptom), re-run. Log each hypothesis tried so the next agent doesn't repeat it.

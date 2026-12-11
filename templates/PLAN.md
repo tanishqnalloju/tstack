@@ -6,7 +6,7 @@ Spec: SPEC.md · Revision: 1 · Updated: <date>
 |----|------|-------|------------|-------------|------------------------|
 | U1 |      |       | -          | no          |                        |
 
-## Acceptance check → unit map
+## Acceptance check to unit map
 | Check # | Units |
 |---------|-------|
 

@@ -17,8 +17,8 @@ Borrowed from: gstack `spec` (five phases, mandatory code reading, outside revie
 4. **Scope.** Goals (bullets), non-goals (bullets, explicit), constraints (perf, compat, security, budget).
 5. **Acceptance checks.** Each goal gets at least one check a machine or a person can run: a command, a test name, a URL plus expected result. "Works well" is not a check.
 6. **Risks and unknowns.** What could make the plan wrong. Each unknown gets a spike or a question.
-7. **Self-review.** Score the spec 1–10 on: clear, scoped, checkable, grounded in code. Below 7, fix it before showing anyone. If a second model or reviewer is available, ask it to score too.
-8. **Approval point.** Show the spec to the user. This is the one place tstack stops and waits. Record approval (who, when) at the bottom of SPEC.md.
+7. **Self-review.** Score the spec from 1 to 10 on: clear, scoped, checkable, grounded in code. Below 7, fix it before showing anyone. If a second model or reviewer is available, ask it to score too.
+8. **Approval point.** Show the spec to the user and wait for approval before planning starts. This is the first approval gate. The second is tstack-ship, before anything others can see. Record approval (who, when) at the bottom of SPEC.md.
 
 ## SPEC.md shape
 ```

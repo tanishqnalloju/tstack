@@ -17,7 +17,7 @@ Write `CHECKPOINT.md` (overwrite; the ledger keeps history):
 ## Working state (branch, uncommitted changes, running processes, env)
 ## Open questions / blockers
 ## Don't redo (things tried that failed, with why)
-## Read first (3–6 files, in order)
+## Read first (3 to 6 files, in order)
 ```
 Then commit or stash work in progress so the state is reproducible.
 
@@ -26,7 +26,7 @@ Save when: context is roughly 70% used, before handing off, before a risky opera
 ## Restore
 1. Read CHECKPOINT.md, then PLAN.md, then the last 20 rows of LEDGER.md.
 2. Check reality matches: `git status`, branch, tests on the current unit. Note any drift as a ledger row.
-3. Give a 3–5 line current-state brief, then continue the "next action". Do not re-ask the user things already answered in the files.
+3. Give a current-state brief of 3 to 5 lines, then continue the "next action". Do not re-ask the user things already answered in the files.
 
 ## Rules
 - A checkpoint must let a stranger continue. Test it: could a new agent act on it without asking anything?

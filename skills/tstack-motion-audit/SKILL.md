@@ -29,7 +29,7 @@ Borrowed from: Tanishq's original `motion-audit` workflow (precedence rules, mot
 ## 2. Motion principles (the bar for `keep`)
 - Should it animate at all? If yes, define purpose, property, curve and duration, interruption, exit.
 - Animate `transform` and `opacity` only; never `top/left/width/height`.
-- Durations: micro 100–150ms, short 200–300ms, long 300–500ms. Exits about 75% of enter.
+- Durations: micro 100 to 150ms, short 200 to 300ms, long 300 to 500ms. Exits about 75% of enter.
 - Easing: ease-out for enter, ease-in for exit, ease-in-out for toggles. No browser-default `ease`.
 - One page-load sequence; total stagger at most ~500ms.
 - Hover/press states reverse cleanly when interrupted.
@@ -63,7 +63,7 @@ Present: inventory summary, top-5 fixes, before screenshots, baseline metrics, f
 
 ## 6. After approval: implement, re-measure, review
 1. Small diffs, one fix per commit.
-2. Re-run `scripts/verify-motion` → `motion-audit/after/`, same pages, same conditions.
+2. Re-run `scripts/verify-motion` and save the results to `motion-audit/after/`, on the same pages and under the same conditions.
 3. Fill the before/after table in MOTION-AUDIT.md:
    `| Page | Condition | Metric | Before | After | Delta |`
    plus side-by-side screenshot paths (before/after, normal and reduced-motion).

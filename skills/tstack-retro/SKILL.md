@@ -19,7 +19,7 @@ SPEC.md, PLAN.md (all revisions), LEDGER.md, reviews/, handoffs/.
    - a project check (new test, lint rule, verify script);
    - a project doc (AGENTS.md, README).
 4. Make the edits (or draft them if they belong to someone else) and list them.
-5. Write `RETRO.md`: 5–10 lines of facts, lessons, edits made.
+5. Write `RETRO.md`: 5 to 10 lines of facts, lessons, edits made.
 
 ## Rules
 - A lesson with no edit attached will be forgotten; either encode it or drop it.

@@ -8,7 +8,7 @@ description: "Break an approved spec into ordered, independently verifiable unit
 Borrowed from: pstack `principle-sequence-verifiable-units` and `figure-it-out`, gstack `autoplan` (review lenses) and `eval-plan` (stop rules set in advance).
 
 ## Output
-`PLAN.md` (start from `templates/PLAN.md`). Seeds `LEDGER.md` with one row per unit.
+`PLAN.md`. Start from `templates/PLAN.md` in the tstack repo ([on GitHub](https://github.com/tanishqnalloju/tstack/blob/main/templates/PLAN.md)). Seeds `LEDGER.md` with one row per unit.
 
 ## Steps
 1. Read SPEC.md. Every acceptance check must map to at least one unit.
