@@ -89,6 +89,7 @@ tstack-spec  ──[ you approve the spec ]──▶  tstack-plan  ──▶  (t
 | [`tstack-fanout`](skills/tstack-fanout/SKILL.md) | Send independent units to parallel subagents, either different units (swarm) or competing attempts (arena), and collect results with evidence. | One brief per worker, `LEDGER.md` |
 | [`tstack-handoff`](skills/tstack-handoff/SKILL.md) | Write a standard brief for passing work between agents or people, and check what comes back. | [`handoffs/<date>-<slug>.md`](templates/HANDOFF.md) |
 | [`tstack-verify`](skills/tstack-verify/SKILL.md) | Prove each unit works by running real checks, and record the evidence in the ledger. | `LEDGER.md`, optional `scripts/verify-<area>` |
+| [`principle-verify-the-ask-not-the-tests`](skills/principle-verify-the-ask-not-the-tests/SKILL.md) | Clarify ambiguous requirements before writing tests, check each confirmed requirement on the live artifact, and turn only confirmed requirements into regression tests. | None |
 | [`tstack-review`](skills/tstack-review/SKILL.md) | Review the change adversarially through several lenses, and check its blast radius before it lands. | `reviews/<date>-<slug>.md` |
 | [`tstack-ship`](skills/tstack-ship/SKILL.md) | Land the change in steps. Sync, test, update the changelog, and open a PR. Approval gate before anything others can see. | `CHANGELOG`, `LEDGER.md` |
 | [`tstack-retro`](skills/tstack-retro/SKILL.md) | Turn lessons from a finished run into edits to skills, templates, or project checks. | `RETRO.md` |
