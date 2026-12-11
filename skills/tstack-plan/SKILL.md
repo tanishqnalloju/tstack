@@ -5,24 +5,28 @@ description: "Break an approved spec into ordered, independently verifiable unit
 
 # tstack-plan
 
-Borrowed from: pstack `principle-sequence-verifiable-units` and `figure-it-out`, gstack `autoplan` (review lenses) and `eval-plan` (stop rules set in advance).
+Borrowed from pstack `principle-sequence-verifiable-units` and `figure-it-out`, and from gstack `autoplan` (review lenses) and `eval-plan` (stop rules set in advance).
 
 ## Output
-`PLAN.md`. Start from `templates/PLAN.md` in the tstack repo ([on GitHub](https://github.com/tanishqnalloju/tstack/blob/main/templates/PLAN.md)). Seeds `LEDGER.md` with one row per unit.
+Write `PLAN.md`. Start from `templates/PLAN.md` in the tstack repo ([on GitHub](https://github.com/tanishqnalloju/tstack/blob/main/templates/PLAN.md)). The plan seeds `LEDGER.md` with one row per unit.
 
 ## Steps
 1. Read SPEC.md. Every acceptance check must map to at least one unit.
-2. **Decompose.** Cut the work into units. A good unit:
-   - ends in a state you can verify (test passes, command output, screenshot);
-   - fits one agent session (roughly under an hour of agent work);
-   - touches a small, named set of files;
-   - can be reverted alone.
-3. **Order.** Put foundations and risky spikes first. Mark dependencies (`U3 needs U1`). Mark units with no shared files as `parallel-ok` for tstack-fanout.
-4. **Stop rules.** Write them before starting: when to halt and re-plan (e.g. two units fail verify, a spike disproves an assumption, budget hit).
-5. **Review lenses.** Read the plan once each as: eng (is it buildable, are failure modes covered), product (does it deliver the goals), operator (can it be deployed and rolled back). Fix gaps, note decisions.
-6. Write PLAN.md and create LEDGER.md rows (status `todo`).
+2. **Decompose.** Cut the work into units. A good unit meets these tests.
+   - It ends in a state you can verify, such as a passing test, command output, or a screenshot.
+   - It fits one agent session, roughly under an hour of agent work.
+   - It touches a small, named set of files.
+   - You can revert it alone.
+3. **Order.** Put foundations and risky spikes first. Mark dependencies, for example `U3 needs U1`. Mark units that share no files as `parallel-ok` for tstack-fanout.
+4. **Stop rules.** Write them before you start. Say when to halt and re-plan, for example when two units fail verify, a spike disproves an assumption, or the budget runs out.
+5. **Review lenses.** Read the plan once from each of three views.
+   - Engineering asks whether the plan is buildable and covers the failure modes.
+   - Product asks whether the plan delivers the goals.
+   - Operations asks whether the result can be deployed and rolled back.
+   Fix the gaps, and note the decisions.
+6. Write PLAN.md, and create the LEDGER.md rows with status `todo`.
 
 ## Rules
-- No unit without a verify step. If you cannot say how to check it, split it or spike it.
-- Re-planning is normal: edit PLAN.md, bump its revision, and log why in LEDGER.md.
-- Keep the plan the single source of truth for scope. Work not in the plan goes in "Parking lot", not done silently.
+- Every unit needs a verify step. If you cannot say how to check a unit, split it or spike it.
+- Re-planning is normal. Edit PLAN.md, bump its revision, and log why in LEDGER.md.
+- Keep the plan as the single source of truth for scope. Put work that is not in the plan in "Parking lot", and don't do it silently.

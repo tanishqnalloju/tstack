@@ -1,5 +1,5 @@
-# Handoff: <unit ID> <title>
-From: <agent/person> · To: <agent/person> · Date: <date>
+# Handoff for <unit ID>, <title>
+From <agent or person> to <agent or person>, <date>
 
 ## Goal
 <one sentence>
@@ -26,5 +26,5 @@ From: <agent/person> · To: <agent/person> · Date: <date>
 - Ledger rows to add:
 
 ## Limits
-- Time / budget cap:
+- Time or budget cap:
 - Needs approval first: push, send, delete, spend

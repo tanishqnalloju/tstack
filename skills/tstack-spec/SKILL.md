@@ -5,20 +5,20 @@ description: "Turn a vague request into an approved spec with goals, non-goals, 
 
 # tstack-spec
 
-Borrowed from: gstack `spec` (five phases, mandatory code reading, outside review gate), pstack `principle-attack-the-premise`.
+Borrowed from gstack `spec` (five phases, mandatory code reading, outside review gate) and from pstack `principle-attack-the-premise`.
 
 ## Output
-`SPEC.md` at the repo root (or `.tstack/SPEC.md`). One spec per task.
+Write `SPEC.md` at the repo root (or `.tstack/SPEC.md`). Write one spec per task.
 
 ## Steps
-1. **Why.** Write the problem in two sentences: who hurts, what changes when it is solved. If you cannot, ask one question, not five.
-2. **Attack the premise.** Is this the right problem? Name one cheaper alternative and why it loses (or wins).
-3. **Read the code.** Before writing scope, open the files the change touches. List them with paths. No spec is written from imagination.
-4. **Scope.** Goals (bullets), non-goals (bullets, explicit), constraints (perf, compat, security, budget).
-5. **Acceptance checks.** Each goal gets at least one check a machine or a person can run: a command, a test name, a URL plus expected result. "Works well" is not a check.
-6. **Risks and unknowns.** What could make the plan wrong. Each unknown gets a spike or a question.
-7. **Self-review.** Score the spec from 1 to 10 on: clear, scoped, checkable, grounded in code. Below 7, fix it before showing anyone. If a second model or reviewer is available, ask it to score too.
-8. **Approval point.** Show the spec to the user and wait for approval before planning starts. This is the first approval gate. The second is tstack-ship, before anything others can see. Record approval (who, when) at the bottom of SPEC.md.
+1. **Why.** Write the problem in two sentences. Say who has the problem and what changes when it is solved. If you cannot, ask one question, not five.
+2. **Attack the premise.** Ask whether this is the right problem. Name one cheaper alternative and why it loses or wins.
+3. **Read the code.** Before you write the scope, open the files the change touches. List them with paths. Don't write a spec from imagination.
+4. **Scope.** List the goals as bullets, the non-goals as explicit bullets, and the constraints, such as performance, compatibility, security, and budget.
+5. **Acceptance checks.** Give each goal at least one check that a machine or a person can run, such as a command, a test name, or a URL with the expected result. "Works well" is not a check.
+6. **Risks and unknowns.** Ask what could make the plan wrong. Give each unknown a spike or a question.
+7. **Self-review.** Score the spec from 1 to 10 on four points, which are clear, scoped, checkable, and grounded in code. If the score is below 7, fix the spec before you show it to anyone. If a second model or reviewer is available, ask it to score the spec too.
+8. **Approval point.** Show the spec to the user, and wait for approval before planning starts. This is the first approval gate. The second is tstack-ship, before anything others can see. Record the approval, with who approved and when, at the bottom of SPEC.md.
 
 ## SPEC.md shape
 ```
@@ -35,5 +35,5 @@ Borrowed from: gstack `spec` (five phases, mandatory code reading, outside revie
 ```
 
 ## Rules
-- Specs are short. Over two screens means the task should be split into several specs.
+- Keep specs short. If a spec runs over two screens, split the task into several specs.
 - Never start tstack-plan on an unapproved spec.

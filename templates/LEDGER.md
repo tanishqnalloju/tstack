@@ -1,4 +1,4 @@
-# Ledger: <title>
+# Ledger for <title>
 
 ## Units
 | ID | Unit | Status | Owner | Evidence | Updated |
