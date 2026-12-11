@@ -36,7 +36,7 @@ Borrowed from: Tanishq's original `motion-audit` workflow (precedence rules, mot
 - Infinite motion must be pausable or capped.
 
 ## 3. Measure baseline (via tstack-verify)
-Use installed Chrome (`/usr/bin/google-chrome`) headless with DevTools tracing; `npx playwright` is optional if you want scripted runs (it downloads on first use). Put the script in `scripts/verify-motion` so the after-run is identical.
+Use an installed Chrome or Chromium binary headless with DevTools tracing; `npx playwright` is optional if you want scripted runs (it downloads on first use). Put the script in `scripts/verify-motion` so the after-run is identical.
 For each key page, on desktop and on 4x-throttled mobile CPU:
 - CLS, LCP, long tasks over 50ms (count and total ms), dropped frames during load and a scripted scroll.
 - Screenshots: initial load, mid-scroll, and the same with `prefers-reduced-motion: reduce` emulated.
